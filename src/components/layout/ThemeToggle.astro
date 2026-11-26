@@ -1,0 +1,112 @@
+---
+// Theme toggle component with sun/moon icons
+---
+
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+  <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<style>
+  .theme-toggle {
+    background: none;
+    border: 1px dotted var(--text-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .theme-toggle:hover {
+    opacity: 0.7;
+    border: 1px solid var(--text-primary);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .sun-icon,
+  .moon-icon {
+    position: absolute;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .sun-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  .moon-icon {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+
+  html.light .sun-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  html.light .moon-icon {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+
+  html.dark .sun-icon {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  html.dark .moon-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+</style>
+
+<script>
+  function initThemeToggle() {
+    const toggle = document.getElementById('theme-toggle')
+    if (!toggle || toggle.dataset.themeBound) return
+    toggle.dataset.themeBound = 'true'
+
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault()
+      if (!window.ThemeManager) {
+        console.error('Theme manager not found')
+        return
+      }
+      window.ThemeManager.toggle()
+    })
+  }
+
+  // Initialize immediately
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThemeToggle)
+  } else {
+    initThemeToggle()
+  }
+
+  // Re-initialize on Astro navigation
+  document.addEventListener('astro:after-swap', initThemeToggle)
+</script>

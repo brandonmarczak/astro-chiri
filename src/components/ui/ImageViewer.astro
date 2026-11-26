@@ -1,20 +1,21 @@
 <div id="image-viewer" class="image-viewer">
-  <img id="image-viewer-img" src="" alt="" />
 </div>
 
 <script>
   function initImageViewer() {
     const viewer = document.getElementById('image-viewer')
-    const viewerImg = document.getElementById('image-viewer-img') as HTMLImageElement
-
-    if (!viewer || !viewerImg || viewerImg.tagName !== 'IMG') return
+    if (!viewer) return
 
     // Display image in fullscreen viewer overlay
-    function showImage(src: string, alt?: string) {
-      if (viewerImg && src) {
-        viewerImg.src = src
-        viewerImg.alt = alt || ''
-      }
+    function showImage(src: string, alt: string, width: number, height: number) {
+      const viewerImg = new Image()
+      viewerImg.id = 'image-viewer-img'
+      viewerImg.width = width
+      viewerImg.height = height
+      viewerImg.alt = alt
+      viewerImg.src = src
+      viewer!.replaceChildren(viewerImg)
+
       // Show visibility first
       viewer!.style.visibility = 'visible'
       void viewer!.offsetWidth
@@ -39,10 +40,7 @@
     viewer!.addEventListener('transitionend', (e) => {
       if (e.propertyName === 'opacity' && !viewer!.classList.contains('active')) {
         viewer!.style.visibility = 'hidden'
-        if (viewerImg) {
-          viewerImg.src = ''
-          viewerImg.alt = ''
-        }
+        viewer!.replaceChildren()
         viewer!.style.cursor = 'auto'
         setTimeout(() => {
           viewer!.style.cursor = ''
@@ -59,7 +57,7 @@
         imgElement.addEventListener('click', (e) => {
           e.preventDefault()
           const target = e.target as HTMLImageElement
-          showImage(target.src, target.alt || '')
+          showImage(target.src, target.alt, target.naturalWidth, target.naturalHeight)
         })
       })
     }
@@ -131,6 +129,7 @@
   .image-viewer img {
     min-width: 45rem;
     max-width: 60vw;
+    height: auto;
     max-height: 80vh;
     object-fit: contain;
     cursor: zoom-out;

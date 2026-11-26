@@ -10,7 +10,8 @@ const posts = defineCollection({
       title: z.string(),
       // Transform string to Date object
       pubDate: z.coerce.date(),
-      image: z.string().optional()
+      image: z.string().optional(),
+      tags: z.array(z.string()).optional()
     })
 })
 
@@ -21,4 +22,11 @@ const about = defineCollection({
   schema: z.object({})
 })
 
-export const collections = { posts, about }
+const home = defineCollection({
+  // Load Markdown files in the `src/content/home/` directory.
+  loader: glob({ base: './src/content/home', pattern: '**/*.md' }),
+  // Type-check frontmatter using a schema
+  schema: z.object({})
+})
+
+export const collections = { posts, about, home }

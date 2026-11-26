@@ -1,0 +1,109 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import PostList from '@/components/widgets/PostList.astro'
+import TagCloud from '@/components/widgets/TagCloud.astro'
+import { getSortedFilteredPosts } from '@/utils/draft'
+import { themeConfig } from '@/config'
+import type { CollectionEntry } from 'astro:content'
+
+export async function getStaticPaths() {
+  const allPosts = await getSortedFilteredPosts()
+
+  // Collect all unique tags
+  const tagSet = new Set<string>()
+  allPosts.forEach((post) => {
+    const postTags = post.data.tags || []
+    postTags.forEach((tag) => tagSet.add(tag))
+  })
+
+  // Generate paths for each tag
+  return Array.from(tagSet).map((tag) => ({
+    params: { tag },
+    props: { allPosts }
+  }))
+}
+
+interface Props {
+  allPosts: CollectionEntry<'posts'>[]
+}
+
+const { allPosts } = Astro.props
+const { tag } = Astro.params
+
+// Filter posts by the current tag
+const filteredPosts = allPosts.filter((post) => {
+  const postTags = post.data.tags || []
+  return postTags.includes(tag!)
+})
+
+const pageTitle = `#${tag}`
+const pageDescription = `Posts tagged with #${tag}`
+---
+
+<IndexLayout title={pageTitle} description={pageDescription}>
+  <main>
+    <div class="tag-page-header">
+      <h1 class="tag-page-title">{pageTitle}</h1>
+      <p class="tag-page-count">
+        {filteredPosts.length}
+        {filteredPosts.length === 1 ? 'post' : 'posts'}
+      </p>
+    </div>
+
+    <TagCloud posts={allPosts} />
+
+    {
+      filteredPosts.length > 0 ? (
+        <PostList posts={filteredPosts} />
+      ) : (
+        <p class="no-posts">No posts found with this tag.</p>
+      )
+    }
+  </main>
+</IndexLayout>
+
+<style>
+  .tag-page-header {
+    margin: 2rem 0 1.5rem 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag-page-title {
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .tag-page-count {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .no-posts {
+    color: var(--text-tertiary);
+    font-size: 1rem;
+    text-align: center;
+    padding: 2rem 0;
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .tag-page-header {
+      margin: 1.5rem 0 1rem 0;
+      padding-bottom: 1rem;
+    }
+
+    .tag-page-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.375rem;
+    }
+
+    .tag-page-count {
+      font-size: 0.8125rem;
+    }
+  }
+</style>

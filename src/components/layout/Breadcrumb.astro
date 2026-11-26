@@ -1,0 +1,88 @@
+---
+import { themeConfig } from '@/config'
+
+interface Props {
+  currentPath?: string
+  title?: string
+}
+
+const { currentPath = '/', title = '' } = Astro.props
+
+// Parse path and create breadcrumb items
+const pathSegments = currentPath
+  .split('/')
+  .filter(Boolean)
+  .map((segment, index, arr) => ({
+    label: segment.charAt(0).toUpperCase() + segment.slice(1),
+    path: '/' + arr.slice(0, index + 1).join('/') + '/'
+  }))
+---
+
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/">/{themeConfig.site.title}</a>
+    </li>
+    {
+      pathSegments.map((segment) => (
+        <li>
+          <span>/</span>
+          <a href={segment.path}>{segment.label}</a>
+        </li>
+      ))
+    }
+    {
+      title && (
+        <li>
+          <span>/</span>
+          <span class="current">{title}</span>
+        </li>
+      )
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb-nav {
+    margin: 0 0 2rem 0;
+    font-size: 0.95rem;
+  }
+
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    color: var(--text-primary);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  span {
+    color: var(--text-primary);
+    margin: 0 0.25em;
+  }
+
+  a {
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 1px dotted;
+    transition: opacity 0.2s ease;
+  }
+
+  a:hover {
+    opacity: 0.7;
+    border-bottom: 1px solid;
+  }
+
+  .current {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+  }
+</style>

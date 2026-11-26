@@ -1,0 +1,28 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import PostList from '@/components/widgets/PostList.astro'
+import { themeConfig } from '@/config'
+import { getSortedFilteredPosts } from '@/utils/draft'
+
+const posts = await getSortedFilteredPosts()
+---
+
+<IndexLayout title="Posts" description={themeConfig.site.description}>
+  <article class="posts-page">
+    <h1>Posts</h1>
+    <PostList posts={posts} />
+  </article>
+</IndexLayout>
+
+<style>
+  .posts-page {
+    width: 100%;
+  }
+
+  h1 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+  }
+</style>

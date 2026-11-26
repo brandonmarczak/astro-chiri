@@ -28,6 +28,15 @@ const { posts } = Astro.props as PostListProps
             )}
           </div>
         </a>
+        {post.data.tags && post.data.tags.length > 0 && (
+          <div class="tags">
+            {post.data.tags.map((tag) => (
+              <a href={`/tags/${tag}/`} class="tag-link" onclick="event.stopPropagation()">
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )}
       </li>
     ))
   }
@@ -101,6 +110,64 @@ const { posts } = Astro.props as PostListProps
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .date {
+    margin: 0;
+    color: var(--text-secondary);
+    opacity: 0.75;
+    letter-spacing: var(--spacing-s);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .divider {
+    flex: 1 1 auto;
+    min-width: 3rem;
+    margin: 0 0.25rem;
+    height: 0.5px;
+    background-color: var(--border);
+  }
+
+  .dotted-divider {
+    flex: 1 1 3rem;
+    min-width: 3rem;
+    max-width: 100%;
+    text-align: end;
+    letter-spacing: 5px;
+    height: 1.675rem;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    opacity: 0.75;
+  }
+
+  .dotted-divider::after {
+    content: '·····························································································································································';
+    pointer-events: none;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin: 0 0 0 0;
+    padding-left: 0;
+    overflow-x: auto;
+  }
+
+  .tag-link {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .tag-link:hover {
+    color: var(--text-primary);
+    background: var(--surface-secondary, rgba(255, 255, 255, 0.05));
   }
 
   .date {

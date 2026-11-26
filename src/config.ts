@@ -3,10 +3,10 @@ import type { ThemeConfig } from './types'
 export const themeConfig: ThemeConfig = {
   // SITE INFO ///////////////////////////////////////////////////////////////////////////////////////////
   site: {
-    website: 'https://chiri.the3ash.com/', // Site domain
-    title: 'CHIRI', // Site title
-    author: '3ASH', // Author name
-    description: 'Minimal blog built by Astro', // Site description
+    website: 'https://brandonmarczak.com/', // Site domain
+    title: 'Brandon Marczak', // Site title
+    author: 'Brandon Marczak', // Author name
+    description: 'Exploring how systems learn by doing', // Site description
     language: 'en-US' // Default language
   },
 

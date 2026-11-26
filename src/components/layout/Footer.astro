@@ -1,22 +1,19 @@
 ---
 import { themeConfig } from '@/config'
 const today = new Date()
+const websiteUrl = new URL(themeConfig.site.website)
+const domain = websiteUrl.hostname.replace('www.', '')
 ---
 
 <footer>
   <div class="footer-content">
-    <div class="copyright">
-      <span class="date">
-        &copy;
-        {today.getFullYear()}
+    <p>
+      <span class="footer-copyright">&copy; {today.getFullYear()} <a href="/">{domain}</a></span>
+      <span class="footer-separator" aria-hidden="true"> · </span>
+      <span class="footer-credit">
+        Powered by <a href="https://astro.build">Astro</a> + <a href="https://github.com/the3ash/astro-chiri">Chiri</a>
       </span>
-      {themeConfig.site.author}
-    </div>
-    <div class="powered-by">
-      Powered by{' '}
-      <a href="https://astro.build">Astro</a> &{' '}
-      <a href="https://github.com/the3ash/astro-chiri">Chiri</a>
-    </div>
+    </p>
   </div>
 </footer>
 <style>
@@ -27,33 +24,35 @@ const today = new Date()
     color: var(--text-secondary);
     opacity: 0.75;
     margin-top: 4rem;
+    text-align: center;
   }
 
-  .footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    width: 100%;
+  footer p {
+    margin: 0;
   }
 
-  .copyright,
-  .powered-by {
-    white-space: nowrap;
-  }
+  @media (max-width: 768px) {
+    footer p {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
 
-  .copyright .date {
-    opacity: 1;
+    .footer-separator {
+      display: none;
+    }
   }
 
   footer a {
     color: var(--text-secondary);
     text-decoration: none;
+    border-bottom: 1px dotted;
     transition: color 0.2s ease-out;
   }
 
   footer a:hover {
     color: var(--text-primary);
+    border-bottom: 1px solid;
   }
 </style>

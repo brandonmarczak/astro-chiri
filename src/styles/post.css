@@ -6,12 +6,12 @@
 }
 
 /* Main content container */
-.prose {
+/* .prose {
   margin-bottom: 8rem;
-}
+} */
 
 /* Remove margin-top for the first child */
-.prose .content > :first-child {
+.prose .content> :first-child {
   margin-top: 0;
 }
 
@@ -129,6 +129,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -149,12 +150,12 @@
   text-align: center;
 }
 
-.prose p > img {
+.prose p>img {
   position: relative;
   margin-bottom: 2em;
 }
 
-.prose p > img::after {
+.prose p>img::after {
   content: attr(alt);
   display: block;
   position: absolute;
@@ -232,7 +233,7 @@
   margin-bottom: 0;
 }
 
-.prose ul li > ul {
+.prose ul li>ul {
   margin-top: 0.5em;
   margin-bottom: 0.5em;
 }
@@ -345,7 +346,7 @@
   opacity: 0.55;
 }
 
-.prose ul.contains-task-list li.task-list-item input[type='checkbox'] + * {
+.prose ul.contains-task-list li.task-list-item input[type='checkbox']+* {
   display: inline;
   margin-left: 0;
   line-height: 1.75;
@@ -468,10 +469,12 @@
 }
 
 @keyframes footnote-highlight {
+
   0%,
   87% {
     background-color: var(--selection);
   }
+
   100% {
     background-color: transparent;
   }
@@ -492,7 +495,7 @@
   }
 }
 
-.prose pre > code {
+.prose pre>code {
   font-family: var(--mono);
   font-feature-settings:
     'liga' 0,
@@ -509,7 +512,7 @@
   border-radius: 0;
 }
 
-.prose pre > code * {
+.prose pre>code * {
   font-size: var(--font-size-s);
 }
 
@@ -551,6 +554,7 @@
 
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
+
   .katex,
   .katex * {
     color: inherit;
