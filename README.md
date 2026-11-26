@@ -38,13 +38,9 @@ Check the [demo](https://chiri.the3ash.com/) for more details.
 
 4. Use `pnpm new <title>` to create new posts, or add your posts to `src/content/posts`.
 
-5. You need to set adapter as follows before deploying to Netlify, Vercel, or other platforms, but you can set `linkCard` to `false` in `src/config.ts` to skip this step:
-   - **Netlify**: `pnpm add @astrojs/netlify` and add `adapter: netlify()` in `astro.config.ts`.
-   - **Vercel**: `pnpm add @astrojs/vercel` and add `adapter: vercel()` in `astro.config.ts`.
-   - **Static (e.g. GitHub Pages)**: `pnpm add @astrojs/static` and add `adapter: static()` in `astro.config.ts`.
-   - Refer to [Astro Deployment Guides](https://docs.astro.build/en/guides/deploy/) for more details.
+5. Deploy to Cloudflare Workers using the [Astro Cloudflare deployment guide](https://v5.docs.astro.build/en/guides/deploy/cloudflare/). For Workers Builds, set the build command to `pnpm run build` and the deploy command to `pnpm exec wrangler deploy`. Push your changes to trigger a deployment.
 
-&emsp;[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start) [![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new)
+   To test the production build locally, run `pnpm run build` followed by `pnpm exec wrangler dev`. Configure the custom domain in the Worker's Cloudflare dashboard after deployment.
 
 ## Commands
 
